@@ -86,6 +86,7 @@ No painel do QuaveCloud, configure as variáveis de ambiente:
 BASE_URL=https://planka.quave.cloud
 DATABASE_URL=postgresql://usuario:senha@n8n-db-host:5432/planka
 SECRET_KEY=sua_chave_gerada_com_openssl
+TRUST_PROXY=true
 ```
 
 #### Recomendadas:
@@ -95,7 +96,6 @@ DEFAULT_ADMIN_EMAIL=admin@quave.cloud
 DEFAULT_ADMIN_PASSWORD=senha_forte_aqui
 DEFAULT_ADMIN_NAME=Administrator
 DEFAULT_ADMIN_USERNAME=admin
-TRUST_PROXY=true
 LOG_LEVEL=warn
 ```
 
@@ -225,6 +225,28 @@ Para visualizar logs da aplicação, use o painel do QuaveCloud ou configure `LO
 
 - Se usar volumes: verifique se os volumes estão montados corretamente
 - Se usar S3: verifique as credenciais e permissões do bucket
+
+### WebSocket Não Conecta
+
+**Sintoma:** Erro no console: "WebSocket connection to 'wss://...' failed"
+
+**Soluções:**
+
+1. **Verificar TRUST_PROXY:**
+   - Certifique-se que `TRUST_PROXY=true` está configurado
+   - Faça redeploy após adicionar
+
+2. **Verificar BASE_URL:**
+   - Deve usar HTTPS: `https://planka.quave.cloud`
+   - Não deve incluir porta
+
+3. **Logs do Container:**
+   - Configure temporariamente `LOG_LEVEL=debug`
+   - Verifique os logs para erros de proxy
+
+4. **Reiniciar Aplicação:**
+   - Após mudanças, sempre faça redeploy completo
+   - Limpe cache do browser (Ctrl+Shift+R)
 
 ## Recursos
 
